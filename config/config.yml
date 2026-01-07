@@ -1,0 +1,76 @@
+# System configuration
+system:
+  max_workers: 4
+  debug_mode: false
+
+# Camera configuration
+camera:
+  device_id: 0  # 0 for default camera
+  width: 1280
+  height: 720
+  fps: 30
+  calibration_file: "config/camera_calibration.yaml"
+  undistort: true
+
+# Feature detection configuration
+features:
+  max_features: 1000
+  scale_factor: 1.2
+  n_levels: 8
+  min_keypoint_size: 20
+
+# Optimization configuration
+optimization:
+  local_bundle_adjustment: true
+  global_bundle_adjustment: true
+  max_iterations: 100
+  frequency: 20  # frames
+
+# Visualization configuration
+# In config/config.yml, update the visualization section:
+visualization:
+  enabled: true
+  window_name: "SLAM Visualization"
+  show_keypoints: true
+  show_trajectory: true
+  point_size: 2
+  trajectory_color: [0, 0, 255]  # BGR format
+  keyframe_color: [0, 255, 0]    # BGR format
+  save_frames: false
+  save_path: "output/frames"
+
+
+# Logging configuration
+logging:
+  level: "INFO"
+  file_output: true
+  performance_logging: true
+
+data:
+  save_trajectory: true
+  save_map: true
+  save_keyframes: true
+  compression: true
+  format: "binary"
+  output_directory: "output/"
+  save_format:
+    trajectory: "TUM"  # TUM, KITTI format
+    pointcloud: "PLY"  # PLY, PCD format
+
+debug:
+  save_images: true
+  save_features: true
+  save_matches: true
+  save_pose_graph: true
+  print_timing: true
+  verbose_output: true
+
+
+monitoring:
+  enabled: true
+  log_interval: 100  # frames
+  metrics:
+    - fps
+    - tracking_time
+    - mapping_time
+    - memory_usage
